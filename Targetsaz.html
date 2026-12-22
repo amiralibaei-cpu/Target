@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تارگت‌ساز فروش مواد غذایی</title>
+<meta name="claude:search" content="داشبورد فارسی پیش‌بینی تارگت فروش ماهانه مواد غذایی. فروش ماه‌های قبل و ماه مشابه پارسال وارد می‌شود و تارگت کف، هدف و چالشی محاسبه می‌شود.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f1;--card:#fff;--ink:#1d2b22;--mute:#5e6e63;--line:#d5ded4;--green:#1f6b45;--saf:#e3a21a;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131a16;--card:#1b251f;--ink:#e8efe9;--mute:#9db0a3;--line:#2f3f35;--green:#5cc28c;--saf:#f0b63c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#131a16;--card:#1b251f;--ink:#e8efe9;--mute:#9db0a3;--line:#2f3f35;--green:#5cc28c;--saf:#f0b63c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 Vazirmatn,Tahoma,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:24px;margin:0}h2{font-size:17px;margin:0 0 8px}
+p{margin:4px 0;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mute)}
+input,select,button{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+button{cursor:pointer;background:var(--green);color:var(--card);border:0;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:3px;text-align:right}
+.hero{border-top:6px solid var(--saf)}
+.big{font-size:38px;font-weight:800;color:var(--green);line-height:1.4}
+.three b{display:block;font-size:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+svg{width:100%;height:auto;direction:ltr}
+.i{width:22px;height:22px;padding:0;margin-inline-start:6px;border-radius:50%;background:var(--saf);color:#1d2b22;font:800 13px/22px Georgia,serif;display:inline-block;vertical-align:middle}
+dialog{max-width:min(90vw,420px);background:var(--card);color:var(--ink);border:2px solid var(--saf);border-radius:12px}
+dialog::backdrop{background:#0008}
+</style>
+</head>
+<body>
+<main>
+<h1>تارگت‌ساز فروش مواد غذایی</h1>
+<p><b>سازنده: مسلم‌بایی لاشکی</b></p>
+<p>با زدن i کنار هر ابزار، توضیحش را ببینید. عددهای فعلی نمونه‌اند؛ عددهای خودتان را جایشان بنویسید.</p>
+
+<section class="g">
+<label>گروه کالا<input id="name" value="روغن"></label>
+<label>ماه تارگت<select id="month"></select></label>
+<label>واحد<input id="unit" value="کارتن"></label>
+<label>روز کاری ماه<input id="days" inputmode="decimal" value="25"></label>
+</section>
+
+<section>
+<h2>فروش شش ماه اخیر</h2>
+<table><thead><tr><th>ماه</th><th>امسال</th><th>پارسال</th></tr></thead><tbody id="rows"></tbody></table>
+<label id="lyl"></label><input id="lyt" inputmode="decimal">
+</section>
+
+<section>
+<h2>شرایط ماه جدید</h2>
+<div class="g">
+<label>رشد سالیانه ٪ (خالی = خودکار)<input id="growth" inputmode="decimal"></label>
+<label>اثر مناسبت ٪ (رمضان، عید…)<input id="event" inputmode="decimal" value="0"></label>
+<label>تغییر قیمت جدید ٪<input id="price" inputmode="decimal" value="0"></label>
+<label>سقف تأمین کالا (اختیاری)<input id="cap" inputmode="decimal"></label>
+</div>
+<p>اگر واحد ریال یا تومان است، افزایش قیمت مبلغ را بالا می‌برد. اگر کارتن است، اثر تخمینی آن بر مقدار فروش را بنویسید (معمولاً منفی).</p>
+</section>
+
+<section>
+<h2>قیف فروش و نرخ تبدیل (اختیاری)</h2>
+<div class="g">
+<label>تعداد مشتری فعال<input id="cust" inputmode="decimal"></label>
+<label>ویزیت هر مشتری در ماه<input id="visit" inputmode="decimal"></label>
+<label>نرخ تبدیل ویزیت به فاکتور ٪<input id="conv" inputmode="decimal"></label>
+<label>میانگین هر فاکتور (به واحد بالا)<input id="avg" inputmode="decimal"></label>
+</div>
+</section>
+
+<section>
+<h2>ابزارهای دقت تارگت</h2>
+<div class="g">
+<label>میانگین روز کاری ماه‌های قبل<input id="pdays" inputmode="decimal" value="25"></label>
+<label>روزهای بدون موجودی ماه آخر<input id="oos" inputmode="decimal" value="0"></label>
+<label>اثر طرح تشویقی ٪<input id="promo" inputmode="decimal" value="0"></label>
+<label>اثر رقبا و بازار ٪<input id="comp" inputmode="decimal" value="0"></label>
+<label>مشتری جدید<input id="newc" inputmode="decimal"></label>
+<label>خرید ماهانه هر مشتری جدید<input id="newavg" inputmode="decimal"></label>
+<label>نرخ مرجوعی ٪<input id="ret" inputmode="decimal" value="0"></label>
+</div>
+</section>
+
+<section class="hero" aria-live="polite">
+<h2 id="title"></h2>
+<div class="big" id="target"></div>
+<p id="daily"></p>
+<div class="three" id="levels"></div>
+<div id="chart"></div>
+</section>
+
+<section>
+<h2>پخش تارگت، سود و پیگیری</h2>
+<div class="g">
+<label>تعداد ویزیتور<input id="vis" inputmode="decimal"></label>
+<label>قیمت فروش هر واحد<input id="uprice" inputmode="decimal"></label>
+<label>حاشیه سود ٪<input id="margin" inputmode="decimal"></label>
+<label>فروش تا امروز<input id="sold" inputmode="decimal"></label>
+<label>روز کاری سپری‌شده<input id="passed" inputmode="decimal"></label>
+</div>
+<div id="extra"></div>
+</section>
+<section><h2>هر روش چه می‌گوید</h2><table id="methods"></table><p id="note"></p></section>
+<section><h2>بررسی SMART</h2><div id="smart"></div></section>
+<section><button id="save">ذخیره این تارگت</button><table id="saved"></table></section>
+</main>
+<script>
+const M=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const $=id=>document.getElementById(id);
+const num=s=>{s=String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'').replace('٫','.').replace('−','-');return s===''?NaN:Number(s)};
+const f=n=>Math.round(n).toLocaleString('fa-IR');
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const sample=[[820,700],[860,720],[840,710],[900,760],[930,780],[960,800]];
+M.forEach((m,i)=>$('month').add(new Option(m,i)));
+$('month').value=9;
+$('rows').innerHTML=sample.map((r,i)=>`<tr><td></td><td><input inputmode="decimal" aria-label="امسال" value="${r[0]}"></td><td><input inputmode="decimal" aria-label="پارسال" value="${r[1]}"></td></tr>`).join('');
+$('lyt').value=880;
+
+const wma=a=>{const l=a.slice(-3),w=l.map((_,i)=>i+1);return sum(l.map((v,i)=>v*w[i]))/sum(w)};
+const trend=a=>{const n=a.length,mx=(n-1)/2,my=sum(a)/n;const b=sum(a.map((v,i)=>(i-mx)*(v-my)))/sum(a.map((_,i)=>(i-mx)**2));return my+b*(n-mx)};
+const err=(a,fn)=>{const e=[];for(let i=3;i<a.length;i++)e.push(Math.abs(fn(a.slice(0,i))-a[i])/a[i]);return e.length?sum(e)/e.length*100:null};
+let result=null;
+
+function calc(){
+ const t=+$('month').value,rows=[...$('rows').rows];
+ rows.forEach((r,i)=>r.cells[0].textContent=M[(t-6+i+12)%12]);
+ $('lyl').textContent=`فروش ${M[t]} پارسال (ماه مشابه)`;
+ const data=rows.map(r=>[...r.querySelectorAll('input')].map(x=>num(x.value)));
+ const days=num($('days').value)||25,pdays=num($('pdays').value)||days,oos=num($('oos').value)||0;
+ if(oos>0&&oos<pdays)data[5][0]*=pdays/(pdays-oos);
+ const cur=data.map(d=>d[0]).filter(v=>v>0),pairs=data.filter(d=>d[0]>0&&d[1]>0);
+ const u=$('unit').value,lyt=num($('lyt').value),list=[];
+ let g=num($('growth').value)/100;
+ if(isNaN(g))g=pairs.length?sum(pairs.map(d=>d[0]))/sum(pairs.map(d=>d[1]))-1:NaN;
+ if(lyt>0&&!isNaN(g))list.push(['ماه مشابه پارسال + رشد سالیانه',lyt*(1+g),.35]);
+ const last=data[5];
+ if(lyt>0&&last[0]>0&&last[1]>0)list.push(['الگوی فصلی (نسبت به ماه قبل)',last[0]*lyt/last[1],.25]);
+ if(cur.length>=3){list.push(['میانگین وزنی سه ماه',wma(cur),.2],['روند خطی',trend(cur),.2])}
+ const fun=num($('cust').value)*num($('visit').value)*num($('conv').value)/100*num($('avg').value);
+ if(fun>0)list.push(['قیف فروش (نرخ تبدیل)',fun,.25]);
+ if(!list.length){result=null;$('title').textContent='داده کافی نیست';$('target').textContent='—';$('daily').textContent='حداقل فروش سه ماه، یا ماه مشابه پارسال را وارد کنید.';['levels','chart','methods','smart','note','extra'].forEach(i=>$(i).innerHTML='');return}
+ const adj=['event','price','promo','comp'].reduce((a,k)=>a*(1+(num($(k).value)||0)/100),days/pdays);
+ const extraNew=(num($('newc').value)*num($('newavg').value))||0;
+ const base=sum(list.map(x=>x[1]*x[2]))/sum(list.map(x=>x[2]));
+ const target=Math.max(0,base*adj+extraNew),vals=list.map(x=>x[1]*adj+extraNew);
+ const spread=Math.min(.15,Math.max(.05,(Math.max(...vals)-Math.min(...vals))/(2*target||1)));
+ result={name:$('name').value,month:M[t],target:Math.round(target),unit:u};
+ $('title').textContent=`تارگت پیشنهادی ${result.name} برای ${M[t]}`;
+ $('target').textContent=`${f(target)} ${u}`;
+ $('daily').textContent=`روزانه ${f(target/days)} و هفتگی حدود ${f(target/days*6)} ${u}`;
+ $('levels').innerHTML=[['کف',1-spread],['هدف',1],['چالشی',1+spread]].map(x=>`<div>${x[0]}${info(x[0])}<b>${f(target*x[1])}</b></div>`).join('');
+ const bars=[...data.map((d,i)=>[d[0]||0,M[(t-6+i+12)%12]]),[target,M[t]]],max=Math.max(...bars.map(b=>b[0]))||1;
+ $('chart').innerHTML=`<svg viewBox="0 0 350 130" role="img" aria-label="فروش و تارگت">${bars.map((b,i)=>{const h=b[0]/max*100,x=305-i*50;return`<rect x="${x+8}" y="${108-h}" width="34" height="${h}" rx="3" fill="var(--${i==6?'saf':'green'})"/><text x="${x+25}" y="124" text-anchor="middle" font-size="10" fill="var(--mute)">${b[1]}</text>`}).join('')}</svg>`;
+ $('methods').innerHTML=list.map((x,i)=>`<tr><td>${x[0]}${info(x[0])}</td><td><b>${f(vals[i])}</b></td></tr>`).join('');
+ const ret=Math.min(90,Math.max(0,num($('ret').value)||0))/100,gross=target/(1-ret),out=[`فروش ناخالص لازم (با مرجوعی): ${f(gross)}`];
+ const vis=num($('vis').value),up=num($('uprice').value),mg=num($('margin').value),sold=num($('sold').value),p=num($('passed').value);
+ if(vis>0)out.push(`سهم هر ویزیتور: ${f(gross/vis)} در ماه و ${f(gross/vis/days)} در روز`);
+ if(up>0){out.push(`ارزش ریالی/تومانی تارگت خالص: ${f(target*up)}`);if(!isNaN(mg))out.push(`سود تخمینی: ${f(target*up*mg/100)}`)}
+ if(sold>=0&&p>0){out.push(`پیش‌بینی پایان ماه با روند فعلی: ${f(sold/p*days)} (${f(sold/p*days/gross*100)}٪ تارگت ناخالص)`);if(days>p)out.push(`فروش لازم روزانه از امروز: ${f(Math.max(0,gross-sold)/(days-p))}`)}
+ $('extra').innerHTML=out.map(x=>`<div>${x}</div>`).join('');
+ const e1=err(cur,wma),e2=err(cur,trend);
+ $('note').textContent=(isNaN(g)?'':`رشد سالیانه استفاده‌شده: ${f(g*100)}٪. `)+(e1==null?'':`خطای آزمون روی ماه‌های قبل: میانگین وزنی ${f(e1)}٪، روند خطی ${f(e2)}٪.`);
+ const avg=cur.length?wma(cur):NaN,jump=(target/avg-1)*100,cap=num($('cap').value);
+ $('smart').innerHTML=[
+  `مشخص: ${result.name.replace(/</g,'&lt;')}`,
+  `قابل اندازه‌گیری: ${f(target)} ${u.replace(/</g,'&lt;')}`,
+  isNaN(jump)?'دست‌یافتنی: برای سنجش، فروش ماه‌های اخیر لازم است':`دست‌یافتنی: ${f(jump)}٪ نسبت به میانگین اخیر${jump>15?' ⚠️ جهش زیاد است':' ✅'}`,
+  cap>0?(target>cap?'واقع‌بینانه: ⚠️ بیشتر از سقف تأمین کالاست':'واقع‌بینانه: ✅ در حد تأمین کالاست'):'واقع‌بینانه: سقف تأمین را وارد کنید',
+  `زمان‌دار: تا پایان ${M[t]}، ${f(days)} روز کاری`].map(x=>`<div>${x}</div>`).join('');
+}
+let saved=[];try{saved=JSON.parse(localStorage.getItem('targets'))||[]}catch(e){}
+function show(){$('saved').textContent='';saved.forEach(s=>{const r=$('saved').insertRow();[s.name,s.month,`${f(s.target)} ${s.unit}`].forEach(v=>r.insertCell().textContent=v)})}
+$('save').onclick=()=>{if(!result)return;saved=saved.filter(s=>s.name!==result.name||s.month!==result.month).concat(result);try{localStorage.setItem('targets',JSON.stringify(saved))}catch(e){}show()};
+const H={name:'تارگت هر گروه کالا را جدا حساب کنید، چون رفتار فروششان فرق دارد.',month:'ماهی که برایش تارگت می‌گذارید.',unit:'واحد همه‌ی اعداد فروش، مثل کارتن یا تومان.',days:'روزهای فروش ماه جدید، بدون تعطیلات.',growth:'درصد تغییر فروش نسبت به پارسال. اگر خالی باشد از داده‌های امسال و پارسال حساب می‌شود.',event:'اثر رمضان، عید یا فصل. مثلاً ۲۰ یعنی بیست درصد فروش بیشتر. اگر ماه مشابه پارسال همین مناسبت را داشته، دوباره حسابش نکنید.',price:'اثر تغییر قیمت جدید بر عدد فروش.',cap:'بیشترین مقداری که می‌توانید تأمین و توزیع کنید.',cust:'مشتریانی که اخیراً خرید کرده‌اند.',visit:'تعداد مراجعه به هر مشتری در ماه.',conv:'از هر ۱۰۰ ویزیت چند تا به فاکتور می‌رسد.',avg:'متوسط مقدار یا مبلغ هر فاکتور از همین گروه کالا.',pdays:'برای تعدیل تارگت وقتی ماه جدید روز کاری بیشتر یا کمتری دارد.',oos:'اگر کالا نبوده، فروش ثبت‌شده کمتر از تقاضای واقعی است. این عدد فروش ماه آخر را اصلاح می‌کند.',promo:'افزایش مورد انتظار از تخفیف، جایزه یا اشانتیون.',comp:'اثر رقیب جدید یا رکود (منفی) و کمبود رقبا (مثبت).',newc:'مشتریانی که این ماه اضافه می‌کنید. آن‌ها را در قیف فروش دوباره نشمارید.',newavg:'خرید تخمینی هر مشتری جدید در این ماه.',ret:'درصد کالای برگشتی. فروش ناخالص باید بیشتر باشد تا خالص به تارگت برسد.',vis:'تارگت به‌طور مساوی تقسیم می‌شود. در عمل سهم مناطق قوی‌تر را بیشتر کنید.',uprice:'برای تبدیل تارگت مقداری به مبلغ. اگر واحد خودش مبلغ است خالی بگذارید.',margin:'درصد سود از مبلغ فروش.',sold:'فروش ناخالص ثبت‌شده از اول ماه.',passed:'چند روز کاری از ماه گذشته است.',
+'کف':'حداقل قابل قبول. فاصله‌اش تا هدف از اختلاف روش‌ها می‌آید.','هدف':'عدد اصلی: میانگین وزنی روش‌ها پس از اعمال شرایط ماه.','چالشی':'هدف تشویقی برای پاداش بیشتر.',
+'ماه مشابه پارسال + رشد سالیانه':'فروش همین ماه در پارسال ضرب در رشد امسال.','الگوی فصلی (نسبت به ماه قبل)':'ماه قبل ضرب در نسبتی که پارسال بین این دو ماه بود.','میانگین وزنی سه ماه':'سه ماه آخر با وزن ۱، ۲ و ۳؛ ماه جدیدتر مهم‌تر است.','روند خطی':'خط رشد یا افت ماه‌های اخیر را یک ماه جلو می‌برد.','قیف فروش (نرخ تبدیل)':'مشتری × ویزیت × نرخ تبدیل × میانگین فاکتور.',
+'فروش شش ماه اخیر':'خانه‌ی آخر، نزدیک‌ترین ماه است. «پارسال» همان ماه در سال قبل است.','بررسی SMART':'هدف خوب: مشخص، قابل اندازه‌گیری، دست‌یافتنی، واقع‌بینانه و زمان‌دار.'};
+function info(k){return H[k]?`<button type="button" class="i" data-k="${k}" aria-label="توضیح">i</button>`:''}
+Object.keys(H).forEach(k=>{const e=$(k);if(e)e.closest('label').insertAdjacentHTML('beforeend',info(k))});
+document.querySelectorAll('h2').forEach(h=>h.insertAdjacentHTML('beforeend',info(h.textContent)));
+const dlg=document.createElement('dialog');dlg.innerHTML='<p></p><form method="dialog"><button>متوجه شدم</button></form>';document.body.append(dlg);
+document.addEventListener('click',e=>{const b=e.target.closest('.i');if(!b)return;e.preventDefault();dlg.querySelector('p').textContent=H[b.dataset.k];dlg.showModal()});
+document.addEventListener('input',calc);
+calc();show();
+</script>
+</body>
+</html>
